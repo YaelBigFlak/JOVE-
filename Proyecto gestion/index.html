@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOVE - Skin Care & Self Love | Checkout</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts (Playfair Display & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jove: {
+                            bg: '#FAF7F2',        /* Warm off-white background */
+                            cardBg: '#FBF9F6',    /* Slightly lighter card warm background */
+                            bannerDark: '#1A1A1A',/* Dark top banner */
+                            bannerNude: '#F3EDE6',/* Light nude banner */
+                            btnNude: '#BD9F93',   /* Earthy rose / nude button color */
+                            btnNudeHover: '#A8897E',
+                            accent: '#C4A89C',
+                            border: '#E6DFD5',    /* Warm light border */
+                            textDark: '#1C1917',
+                            textMuted: '#78716C'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF7F2;
+            color: #1C1917;
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E6DFD5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C4A89C;
+        }
+
+        /* Animations */
+        .modal-fade {
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-jove-accent selection:text-white relative">
+
+    <!-- ========================================================================= -->
+    <!-- BANNERS DE ANUNCIO                                                        -->
+    <!-- ========================================================================= -->
+    <div class="bg-jove-bannerDark text-white text-center py-2 px-4 text-xs tracking-widest uppercase font-light">
+        BLACK FRIDAY · JOVE &nbsp;<span class="normal-case tracking-normal text-stone-300">Descubre los esenciales en oferta</span> 
+        <a href="https://screenshot-to-site-831.lovable.app/black-friday" target="_blank" class="inline-block ml-1 underline hover:text-jove-accent">→</a>
+    </div>
+
+    <div class="bg-jove-bannerNude text-stone-700 text-center py-2 px-4 text-xs font-light border-b border-jove-border flex items-center justify-center gap-2">
+        <span>🚚</span>
+        <span>Envío gratis en compras a partir de $500 MXN</span>
+        <span class="text-stone-400">·</span>
+        <span>Un pequeño ritual, un gran cuidado</span>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- HEADER Y NAVEGACIÓN (ENLAZADO A page2.html)                              -->
+    <!-- ========================================================================= -->
+    <header class="border-b border-jove-border bg-jove-bg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo Principal -->
+            <a href="index.html" class="flex flex-col">
+                <h1 class="font-serif-title text-3xl font-normal tracking-widest text-stone-900 leading-none">JOVE</h1>
+                <span class="text-[9px] tracking-[0.25em] text-stone-500 uppercase mt-1 font-light">Skin Care & Self Love</span>
+            </a>
+
+            <!-- Menú de Navegación -->
+            <nav class="hidden lg:flex items-center space-x-8 text-xs tracking-wider text-stone-800">
+                <a href="https://screenshot-to-site-831.lovable.app/black-friday" target="_blank" class="hover:text-jove-accent transition-colors">Black Friday</a>
+                <a href="page2.html" class="hover:text-jove-accent transition-colors font-medium">Todos los productos</a>
+                <a href="https://screenshot-to-site-831.lovable.app/kits" target="_blank" class="hover:text-jove-accent transition-colors">Kits & rutinas</a>
+                <a href="https://screenshot-to-site-831.lovable.app/novedades" target="_blank" class="hover:text-jove-accent transition-colors">Novedades</a>
+                <a href="https://screenshot-to-site-831.lovable.app/tutorial" target="_blank" class="hover:text-jove-accent transition-colors">Tutorial</a>
+                <a href="https://screenshot-to-site-831.lovable.app/nosotros" target="_blank" class="hover:text-jove-accent transition-colors">Nuestra esencia</a>
+            </nav>
+
+            <!-- Acciones e Iconos Header -->
+            <div class="flex items-center space-x-5 text-stone-700 text-base">
+                <a href="page2.html" class="hover:text-jove-accent transition-colors" title="Buscar / Catálogo"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="https://screenshot-to-site-831.lovable.app/favoritos" target="_blank" class="hover:text-jove-accent transition-colors" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                
+                <!-- Centro de Notificaciones Dropdown -->
+                <div class="relative">
+                    <button onclick="toggleNotificationsMenu()" class="relative hover:text-jove-accent transition-colors pt-1" title="Notificaciones">
+                        <i class="fa-regular fa-bell text-lg"></i>
+                        <span id="notif-badge" class="absolute top-0 -right-1 bg-jove-btnNude text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-pulse">2</span>
+                    </button>
+
+                    <!-- Panel de Notificaciones Flotante/Superpuesto -->
+                    <div id="notif-dropdown" class="hidden absolute right-0 mt-3 w-80 bg-white border border-jove-border shadow-xl rounded-md z-50 overflow-hidden text-xs modal-fade">
+                        <div class="bg-stone-900 text-white p-3 flex justify-between items-center">
+                            <span class="font-semibold text-xs tracking-wider uppercase">Notificaciones JOVE</span>
+                            <button onclick="toggleNotificationsMenu()" class="text-stone-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="divide-y divide-jove-border max-h-72 overflow-y-auto">
+                            <!-- Notificación 1: Encuesta de Atención -->
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdSHtO-6Yj6q6zYKoWzsbe2S6x9qoHdUUPhU7y4OAk7L97Q0Q/viewform?usp=publish-editor" target="_blank" class="p-3.5 flex items-start space-x-3 hover:bg-stone-50 transition-colors group block">
+                                <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-clipboard-question text-xs"></i>
+                                </div>
+                                <div class="space-y-0.5">
+                                    <p class="font-semibold text-stone-900 group-hover:text-jove-btnNude transition-colors">Contesta nuestra encuesta de atención al cliente</p>
+                                    <p class="text-[11px] text-stone-500">Ayúdanos a mejorar tu experiencia en JOVE completando este breve formulario.</p>
+                                    <span class="text-[10px] text-emerald-700 font-bold block pt-1">Abrir Google Forms →</span>
+                                </div>
+                            </a>
+
+                            <!-- Notificación 2: Políticas de Devolución -->
+                            <button onclick="openPoliciesModal(); toggleNotificationsMenu();" class="p-3.5 flex items-start space-x-3 hover:bg-stone-50 transition-colors group w-full text-left">
+                                <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-shield-cat text-xs"></i>
+                                </div>
+                                <div class="space-y-0.5">
+                                    <p class="font-semibold text-stone-900 group-hover:text-jove-btnNude transition-colors">Políticas de devolución</p>
+                                    <p class="text-[11px] text-stone-500">Conoce nuestra garantía de satisfacción de 30 días y procedimiento de retorno.</p>
+                                    <span class="text-[10px] text-stone-800 font-bold block pt-1">Ver detalles de políticas →</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bag Icon -->
+                <button class="relative hover:text-jove-accent transition-colors" title="Carrito">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-badge-count" class="absolute -top-1.5 -right-2 bg-stone-800 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ========================================================================= -->
+    <!-- CONTENIDO PRINCIPAL: CHECKOUT DE COMPRA                                   -->
+    <!-- ========================================================================= -->
+    <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+        
+        <!-- Breadcrumbs -->
+        <div class="text-[10px] tracking-widest text-stone-400 uppercase mb-4 space-x-1">
+            <span>Mi bolsa</span>
+            <span>→</span>
+            <span>Entrega</span>
+            <span>→</span>
+            <span class="text-stone-800 font-semibold">Pedido</span>
+        </div>
+
+        <!-- Título de Página -->
+        <h2 class="font-serif-title text-3xl sm:text-4xl text-stone-900 font-normal mb-8">
+            Un paso más hacia tu ritual
+        </h2>
+
+        <!-- Layout en 2 Columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- COLUMNA IZQUIERDA: FORMULARIO DE DATOS DE ENTREGA -->
+            <div class="lg:col-span-7 space-y-8">
+                
+                <div>
+                    <h3 class="font-serif-title text-2xl text-stone-800 font-normal mb-6">Datos de entrega</h3>
+
+                    <!-- Formulario con campos limpios/vacíos -->
+                    <form id="checkout-form" onsubmit="handleCheckoutSubmission(event)" class="space-y-4">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-stone-600 mb-1">Nombre completo *</label>
+                                <input type="text" id="chk-name" placeholder="Ej. Ana Sofía Martínez" required class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-stone-600 mb-1">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="chk-phone" placeholder="Ej. 55 1234 5678" required class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-stone-600 mb-1">Correo electrónico *</label>
+                            <input type="email" id="chk-email" placeholder="ejemplo@correo.com" required class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-stone-600 mb-1">Dirección de entrega *</label>
+                            <input type="text" id="chk-address" placeholder="Calle, número exterior e interior, colonia" required class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-stone-600 mb-1">Ciudad *</label>
+                                <input type="text" id="chk-city" placeholder="Ej. Ciudad de México" required class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-stone-600 mb-1">Código postal *</label>
+                                <input type="text" id="chk-zip" placeholder="Ej. 06700" required class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-stone-600 mb-1">Método de entrega</label>
+                            <select id="chk-shipping-method" onchange="updateShippingTotals()" class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors">
+                                <option value="99">Envío estándar a domicilio ($99 MXN)</option>
+                                <option value="180">Envío exprés 24 horas ($180 MXN)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-stone-600 mb-1">Instrucciones adicionales (opcional)</label>
+                            <textarea id="chk-notes" rows="3" placeholder="Instrucciones para el repartidor o caseta de vigilancia..." class="w-full text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- Sección de Pago -->
+                        <div class="pt-6">
+                            <h3 class="font-serif-title text-2xl text-stone-800 font-normal mb-4">Método de pago</h3>
+
+                            <div class="bg-jove-bannerNude/60 p-4 rounded-md border border-jove-border text-xs text-stone-700 space-y-2 mb-4">
+                                <div class="flex items-start space-x-2">
+                                    <i class="fa-shield-halved fa-solid text-stone-600 text-sm mt-0.5"></i>
+                                    <div class="leading-relaxed">
+                                        <p>Los pagos se procesan en modo simulación segura. Al confirmar tu compra se generará tu folio de pedido y factura CFDI.</p>
+                                        <a href="#" onclick="openWhatsAppDirect(); return false;" class="inline-block mt-1 text-stone-900 font-semibold hover:underline">
+                                            Consultar dudas por WhatsApp →
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-2 text-xs text-stone-600 mb-6">
+                                <input type="checkbox" id="chk-terms" required class="rounded border-jove-border text-jove-btnNude focus:ring-jove-btnNude">
+                                <label for="chk-terms">He leído el aviso de privacidad y los términos y condiciones.</label>
+                            </div>
+
+                            <!-- Botón de Acción Principal -->
+                            <button type="submit" class="w-full bg-jove-btnNude hover:bg-jove-btnNudeHover text-white text-xs font-medium tracking-wider uppercase py-4 transition-all shadow-sm flex items-center justify-center gap-2">
+                                <span>Crear pedido pendiente</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- COLUMNA DERECHA: RESUMEN DE COMPRA & BARRA DE ENVÍO -->
+            <div class="lg:col-span-5 bg-jove-cardBg p-6 rounded-sm border border-jove-border space-y-6">
+                
+                <h3 class="font-serif-title text-2xl text-stone-800 font-normal">Tu selección</h3>
+
+                <!-- Tarjeta de Producto Seleccionado -->
+                <div class="flex items-center space-x-4 border-b border-jove-border pb-6">
+                    
+                    <div class="w-20 h-24 bg-stone-200 rounded-sm overflow-hidden flex-shrink-0 relative border border-jove-border">
+                        <div class="w-full h-full bg-[#F5EBE6] flex flex-col items-center justify-center text-center p-2">
+                            <i class="fa-solid fa-bottle-droplet text-jove-accent text-xl mb-1"></i>
+                            <span class="text-[8px] text-stone-500 uppercase font-mono">SPF 50</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow space-y-1">
+                        <h4 class="text-xs text-stone-800 font-normal">Protector Solar Diario SPF 50</h4>
+                        <p class="text-xs text-stone-500 font-light">1 × $399 MXN</p>
+                    </div>
+                </div>
+
+                <!-- Barra de Progreso Envío Gratis -->
+                <div class="space-y-2 bg-jove-bannerNude/40 p-3 rounded-md border border-jove-border">
+                    <div class="flex justify-between text-xs text-stone-700 font-light">
+                        <span id="shipping-progress-text">Te faltan $101 para envío gratis.</span>
+                    </div>
+                    <div class="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+                        <div id="shipping-progress-bar" class="bg-jove-btnNude h-full transition-all duration-500" style="width: 79.8%;"></div>
+                    </div>
+                </div>
+
+                <!-- Cupón de Descuento -->
+                <div class="flex gap-2">
+                    <input type="text" id="coupon-code" placeholder="Código de descuento" class="flex-1 text-xs p-3 rounded-none border border-jove-border bg-white focus:outline-none focus:border-stone-800">
+                    <button type="button" onclick="applyCouponCode()" class="px-5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-light border border-jove-border transition-colors">
+                        Aplicar
+                    </button>
+                </div>
+
+                <!-- Desglose de Precios -->
+                <div class="space-y-2 text-xs text-stone-700 font-light border-t border-jove-border pt-4">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span>$399.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Envío estimado</span>
+                        <span id="summary-shipping">$99.00</span>
+                    </div>
+                    <div id="coupon-row" class="flex justify-between text-emerald-700 hidden">
+                        <span>Descuento (JOVE10)</span>
+                        <span id="summary-discount">-$39.90</span>
+                    </div>
+                    <div class="flex justify-between text-stone-900 font-medium text-base pt-3 border-t border-jove-border">
+                        <span>Total</span>
+                        <span id="summary-total" class="font-normal font-serif-title text-xl">$498.00 MXN</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Institucional -->
+    <footer class="bg-jove-bannerNude/30 border-t border-jove-border mt-16 py-12 text-xs text-stone-600">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <h5 class="font-serif-title text-2xl text-stone-900 font-normal">JOVE</h5>
+                <p class="text-stone-500 leading-relaxed">Cuidado para tu piel. Un momento para ti. Esenciales que acompañan tu ritual diario.</p>
+            </div>
+            <div>
+                <h6 class="font-semibold text-stone-800 uppercase tracking-wider mb-3 text-[11px]">Explora JOVE</h6>
+                <ul class="space-y-2 text-stone-500">
+                    <li><a href="page2.html" class="hover:underline">Todos los productos</a></li>
+                    <li><a href="https://screenshot-to-site-831.lovable.app/kits" target="_blank" class="hover:underline">Kits & rutinas</a></li>
+                    <li><a href="https://screenshot-to-site-831.lovable.app/nosotros" target="_blank" class="hover:underline">Quiénes somos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-semibold text-stone-800 uppercase tracking-wider mb-3 text-[11px]">Atención al Cliente</h6>
+                <ul class="space-y-2 text-stone-500">
+                    <li><button onclick="openPoliciesModal()" class="hover:underline text-left">Políticas de devolución</button></li>
+                    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdSHtO-6Yj6q6zYKoWzsbe2S6x9qoHdUUPhU7y4OAk7L97Q0Q/viewform?usp=publish-editor" target="_blank" class="hover:underline">Encuesta de satisfacción</a></li>
+                    <li><button onclick="openWhatsAppDirect()" class="hover:underline">Contacto por WhatsApp</button></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-semibold text-stone-800 uppercase tracking-wider mb-3 text-[11px]">Tu cuidado, más cerca</h6>
+                <p class="text-stone-500 mb-3">Recibe asesoría para encontrar los esenciales de tu rutina.</p>
+                <div class="flex items-center space-x-2 text-stone-800">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span class="font-mono">joveskincare@gmail.com</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-jove-border text-center text-stone-400 text-[10px]">
+            © 2026 JOVE Skincare. Todos los derechos reservados. Sitio oficial: https://joveskincare.com
+        </div>
+    </footer>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: BANNER DE COMPRA EXITOSA                                         -->
+    <!-- ========================================================================= -->
+    <div id="modal-success-banner" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-md shadow-2xl border border-jove-border p-6 text-center space-y-4 modal-fade relative">
+            <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3 class="font-serif-title text-2xl text-stone-900 font-normal">¡Compra exitosa!</h3>
+            
+            <p class="text-xs text-stone-600 leading-relaxed">
+                Hemos registrado correctamente tu pedido <strong id="success-order-id" class="font-mono text-stone-900">JOVE-1001</strong>.
+            </p>
+
+            <div class="p-3 bg-stone-50 border border-jove-border rounded text-xs text-stone-700 space-y-1">
+                <p class="font-semibold">📧 Revisa tu correo personal</p>
+                <p class="text-[11px] text-stone-500">Hemos enviado la confirmación con los detalles de tu compra y las políticas formales de devolución.</p>
+            </div>
+
+            <button onclick="closeSuccessBannerAndStartChat()" class="w-full bg-stone-900 hover:bg-black text-white text-xs font-semibold py-3 rounded transition-all">
+                Entendido y cerrar
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- FLOATING CHATBOT WIDGET CON ATENCIÓN AUTOMATIZADA                          -->
+    <!-- ========================================================================= -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button onclick="toggleChatbotWindow()" class="w-12 h-12 rounded-full bg-stone-900 hover:bg-black text-white shadow-xl flex items-center justify-center text-xl transition-transform active:scale-95">
+            <i class="fa-solid fa-comment-dots"></i>
+        </button>
+
+        <div id="chatbot-window" class="hidden absolute bottom-16 right-0 w-80 sm:w-88 bg-white rounded-lg shadow-2xl border border-stone-200 overflow-hidden flex flex-col text-xs modal-fade">
+            <div class="bg-stone-900 text-white p-3.5 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="font-semibold text-xs">JOVE Assistant</span>
+                </div>
+                <button onclick="toggleChatbotWindow()" class="text-stone-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="chat-msgs-box" class="p-4 h-72 overflow-y-auto space-y-3 bg-stone-50 text-stone-800">
+                <!-- Se llena dinámicamente mediante JS -->
+            </div>
+
+            <div class="p-2 bg-white border-t border-stone-200 flex gap-2">
+                <input type="text" id="chat-user-input" onkeypress="if(event.key==='Enter') sendUserChatMessage()" placeholder="Escribe tu consulta..." class="flex-1 text-xs p-2 border border-stone-300 rounded focus:outline-none">
+                <button onclick="sendUserChatMessage()" class="bg-stone-900 text-white px-3 py-2 rounded font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: SEGUIMIENTO / ESTADO DE PEDIDO (ESTILO MERCADO LIBRE)            -->
+    <!-- ========================================================================= -->
+    <div id="modal-order-tracking" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white max-w-lg w-full rounded-md shadow-2xl border border-jove-border overflow-hidden text-xs modal-fade">
+            <div class="bg-stone-900 text-white p-5 flex justify-between items-start">
+                <div>
+                    <span class="text-[10px] text-jove-accent uppercase font-mono font-bold">Rastreo de Envío</span>
+                    <h3 class="font-serif-title text-xl font-normal mt-0.5">Estado de tu pedido</h3>
+                    <p class="text-[11px] font-mono text-stone-300 mt-0.5">Folio: <span id="track-order-id">JOVE-1001</span></p>
+                </div>
+                <button onclick="closeTrackingModal()" class="text-stone-400 hover:text-white text-base"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+                
+                <!-- Timeline de 4 Fases Mercado Libre -->
+                <div class="space-y-6 relative pl-6 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-stone-200">
+                    
+                    <!-- Fase 1 -->
+                    <div class="relative flex items-start space-x-3">
+                        <span class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <div>
+                            <h5 class="font-bold text-stone-900">1. Esperando solicitud</h5>
+                            <p class="text-[11px] text-stone-500">Orden registrada y pago autorizado en la plataforma.</p>
+                        </div>
+                    </div>
+
+                    <!-- Fase 2 -->
+                    <div class="relative flex items-start space-x-3">
+                        <span class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <div>
+                            <h5 class="font-bold text-stone-900">2. Procesando pedido</h5>
+                            <p class="text-[11px] text-stone-500">Empaque cuidadoso del producto en centro de distribución.</p>
+                        </div>
+                    </div>
+
+                    <!-- Fase 3 (Actual) -->
+                    <div class="relative flex items-start space-x-3">
+                        <span class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold ring-4 ring-cyan-100 animate-pulse">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </span>
+                        <div>
+                            <h5 class="font-bold text-cyan-800">3. En camino</h5>
+                            <p class="text-[11px] text-cyan-700 font-medium">Paquete entregado a la mensajería FedEx (Guía: FEDEX-982347MX).</p>
+                        </div>
+                    </div>
+
+                    <!-- Fase 4 -->
+                    <div class="relative flex items-start space-x-3 opacity-50">
+                        <span class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-stone-300 text-stone-600 flex items-center justify-center text-[10px] font-bold">
+                            4
+                        </span>
+                        <div>
+                            <h5 class="font-bold text-stone-800">4. Se ha entregado exitosamente</h5>
+                            <p class="text-[11px] text-stone-500">Entrega programada en tu domicilio.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Datos de Envío Guardados -->
+                <div class="bg-stone-50 p-4 rounded border border-jove-border space-y-2">
+                    <h5 class="font-bold text-stone-900 text-xs">Dirección de entrega asignada:</h5>
+                    <p id="track-address-text" class="text-stone-600 text-[11px] leading-relaxed">Cargando dirección...</p>
+                </div>
+
+                <!-- Botón Generar Factura -->
+                <div class="pt-2 border-t border-jove-border flex justify-between items-center">
+                    <span class="text-[11px] text-stone-500">¿Requieres comprobante fiscal?</span>
+                    <button onclick="openInvoiceModalFromTracking()" class="bg-stone-900 hover:bg-black text-white px-4 py-2 rounded text-xs font-semibold shadow">
+                        <i class="fa-solid fa-file-invoice mr-1.5"></i> Generar Factura CFDI
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: FACTURA ELECTRONICA CFDI CON DATOS DEL CLIENTE                   -->
+    <!-- ========================================================================= -->
+    <div id="modal-invoice-cfdi" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white max-w-lg w-full rounded-md shadow-2xl border border-stone-300 overflow-hidden text-xs modal-fade">
+            <div class="bg-stone-900 text-white p-6 flex justify-between items-start">
+                <div>
+                    <span class="text-[10px] text-jove-accent font-bold uppercase tracking-widest">Comprobante Fiscal Digital por Internet (CFDI 4.0)</span>
+                    <h3 class="font-serif-title text-2xl font-normal mt-1">Factura Electrónica</h3>
+                    <p class="font-mono text-[10px] text-stone-400 mt-1">Folio Fiscal: <span id="cfdi-uuid">4F8291-B812-4C</span></p>
+                </div>
+                <button onclick="closeInvoiceModal()" class="text-stone-400 hover:text-white text-base"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+                <div class="grid grid-cols-2 gap-4 border-b border-stone-200 pb-4">
+                    <div>
+                        <span class="font-bold text-stone-400 text-[10px] uppercase block">Emisor</span>
+                        <p class="font-bold text-stone-900">JOVE SKINCARE S.A. DE C.V.</p>
+                        <p class="text-stone-500 font-mono">JSK-230915-8A1</p>
+                        <p class="text-stone-500">Regimen 601 General de Ley</p>
+                    </div>
+                    <div>
+                        <span class="font-bold text-stone-400 text-[10px] uppercase block">Receptor</span>
+                        <p id="cfdi-client-name" class="font-bold text-stone-900">Cliente Registrado</p>
+                        <p id="cfdi-client-email" class="text-stone-500 font-mono">correo@ejemplo.com</p>
+                        <p class="text-stone-500">Uso CFDI: G03 Gastos en general</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="font-bold text-stone-400 text-[10px] uppercase block mb-1">Domicilio de Envío Fiscalizado</span>
+                    <p id="cfdi-full-address" class="text-stone-700 bg-stone-50 p-2.5 rounded border border-stone-200 leading-relaxed font-mono text-[11px]">
+                        Dirección completa...
+                    </p>
+                </div>
+
+                <table class="w-full text-left font-mono text-[11px]">
+                    <thead class="border-b border-stone-200 text-stone-500 text-[9px] uppercase">
+                        <tr>
+                            <th class="py-1">Concepto / Producto</th>
+                            <th class="py-1 text-right">Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="py-2 border-b border-stone-100">
+                            <td class="py-2">Protector Solar Diario SPF 50 (Cant: 1)</td>
+                            <td class="py-2 text-right">$343.97</td>
+                        </tr>
+                        <tr class="py-2 border-b border-stone-100">
+                            <td class="py-2">Servicio de Envío Estándar</td>
+                            <td class="py-2 text-right" id="cfdi-shipping-subtotal">$85.34</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="bg-stone-50 p-4 rounded border border-stone-200 font-mono space-y-1 text-right">
+                    <div class="flex justify-between text-stone-600"><span>Subtotal Base:</span><span id="cfdi-subtotal">$429.31</span></div>
+                    <div class="flex justify-between text-stone-600"><span>IVA (16%):</span><span id="cfdi-tax">$68.69</span></div>
+                    <div class="flex justify-between text-stone-900 font-bold text-sm pt-1 border-t border-stone-200"><span>Total CFDI:</span><span id="cfdi-total">$498.00 MXN</span></div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-stone-100 border-t border-stone-200 flex justify-between items-center">
+                <span class="text-[10px] text-emerald-700 font-semibold"><i class="fa-solid fa-lock mr-1"></i> Timbrado SAT Exitoso</span>
+                <button onclick="alert('Descargando factura CFDI en PDF y XML...'); closeInvoiceModal();" class="bg-stone-900 hover:bg-black text-white px-4 py-2 rounded text-xs font-semibold shadow">
+                    Descargar CFDI (PDF/XML)
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 4: POLÍTICAS DE DEVOLUCIÓN DETALLADAS                               -->
+    <!-- ========================================================================= -->
+    <div id="modal-policies" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white max-w-lg w-full rounded-md shadow-2xl border border-jove-border overflow-hidden text-xs modal-fade">
+            <div class="bg-stone-900 text-white p-5 flex justify-between items-center">
+                <h3 class="font-serif-title text-xl font-normal">Políticas de Devolución JOVE</h3>
+                <button onclick="closePoliciesModal()" class="text-stone-400 hover:text-white text-base"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-6 space-y-4 text-stone-700 leading-relaxed max-h-[70vh] overflow-y-auto">
+                <div class="p-3 bg-stone-50 border border-jove-border rounded text-stone-900 font-medium">
+                    ✨ Garantía de Satisfacción Total (30 Días)
+                </div>
+
+                <p>En JOVE nos importa tu bienestar. Si sufres alguna reacción alérgica o el producto no cumple tus expectativas de cuidado, cuentas con 30 días naturales tras la recepción para solicitar tu reembolso o cambio.</p>
+
+                <h5 class="font-bold text-stone-900">Pasos para solicitar una devolución:</h5>
+                <ol class="list-decimal pl-4 space-y-1 text-[11px]">
+                    <li>Envía un correo a <strong>joveskincare@gmail.com</strong> indicando tu número de pedido y motivo.</li>
+                    <li>Te proporcionaremos una guía de retorno pre-pagada de FedEx sin costo adicional.</li>
+                    <li>Una vez recibido el paquete en almacén, se reembolsará el 100% a tu método de pago original en 48 horas.</li>
+                </ol>
+
+                <div class="pt-2 border-t border-jove-border text-[11px] text-stone-500">
+                    Atención personalizada vía WhatsApp: +52 55 1234 5678
+                </div>
+            </div>
+
+            <div class="p-4 bg-stone-100 border-t border-jove-border text-right">
+                <button onclick="closePoliciesModal()" class="bg-stone-900 text-white px-4 py-2 rounded font-semibold text-xs">
+                    Cerrar Políticas
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- LÓGICA JAVASCRIPT & ESTADO LOCAL                                          -->
+    <!-- ========================================================================= -->
+    <script>
+        // Estado Local de la Orden Actual
+        let currentOrderData = {
+            id: 'JOVE-1001',
+            name: '',
+            phone: '',
+            email: '',
+            address: '',
+            city: '',
+            zip: '',
+            notes: '',
+            shippingCost: 99,
+            discount: 0,
+            total: 498
+        };
+
+        // 1. Notificaciones Dropdown Toggle
+        function toggleNotificationsMenu() {
+            document.getElementById('notif-dropdown').classList.toggle('hidden');
+        }
+
+        // 2. Cálculos de Carrito y Totales
+        function applyCouponCode() {
+            const code = document.getElementById('coupon-code').value.trim().toUpperCase();
+            if(code === 'JOVE10') {
+                currentOrderData.discount = 39.90;
+                document.getElementById('coupon-row').classList.remove('hidden');
+                alert('¡Cupón JOVE10 aplicado con éxito! Descuento de $39.90 MXN.');
+            } else {
+                alert('Código no válido. Prueba usando "JOVE10".');
+            }
+            updateShippingTotals();
+        }
+
+        function updateShippingTotals() {
+            const shipSelect = parseFloat(document.getElementById('chk-shipping-method').value) || 99;
+            currentOrderData.shippingCost = shipSelect;
+            
+            const subtotal = 399;
+            const total = subtotal + currentOrderData.shippingCost - currentOrderData.discount;
+            currentOrderData.total = total;
+
+            document.getElementById('summary-shipping').innerText = `$${currentOrderData.shippingCost.toFixed(2)}`;
+            document.getElementById('summary-discount').innerText = `-$${currentOrderData.discount.toFixed(2)}`;
+            document.getElementById('summary-total').innerText = `$${total.toFixed(2)} MXN`;
+        }
+
+        // 3. Envío del Formulario de Checkout (Guarda en localStorage y abre banner)
+        function handleCheckoutSubmission(e) {
+            e.preventDefault();
+
+            currentOrderData.name = document.getElementById('chk-name').value.trim();
+            currentOrderData.phone = document.getElementById('chk-phone').value.trim();
+            currentOrderData.email = document.getElementById('chk-email').value.trim();
+            currentOrderData.address = document.getElementById('chk-address').value.trim();
+            currentOrderData.city = document.getElementById('chk-city').value.trim();
+            currentOrderData.zip = document.getElementById('chk-zip').value.trim();
+            currentOrderData.notes = document.getElementById('chk-notes').value.trim();
+
+            // Guardar en localStorage
+            localStorage.setItem('jove_last_order', JSON.stringify(currentOrderData));
+
+            // Actualizar IDs en pantalla
+            document.getElementById('success-order-id').innerText = currentOrderData.id;
+            document.getElementById('track-order-id').innerText = currentOrderData.id;
+
+            // Abrir Modal de Compra Exitosa
+            document.getElementById('modal-success-banner').classList.remove('hidden');
+        }
+
+        // 4. Cerrar Banner de Éxito e Iniciar Flujo del Chatbot
+        function closeSuccessBannerAndStartChat() {
+            document.getElementById('modal-success-banner').classList.add('hidden');
+            
+            // Abrir Chatbot
+            const chatWin = document.getElementById('chatbot-window');
+            chatWin.classList.remove('hidden');
+
+            const box = document.getElementById('chat-msgs-box');
+            box.innerHTML = '';
+
+            // Mensaje 1
+            box.innerHTML += `
+                <div class="bg-white p-3 rounded border border-stone-200 text-stone-800 shadow-sm">
+                    ✨ ¡Hola <strong>${currentOrderData.name || 'Cliente'}</strong>! Tu pedido <strong>${currentOrderData.id}</strong> está siendo procesado...
+                </div>
+            `;
+            box.scrollTop = box.scrollHeight;
+
+            // Mensaje 2 a los 2 segundos con botones
+            setTimeout(() => {
+                box.innerHTML += `
+                    <div class="bg-white p-3 rounded border border-stone-200 text-stone-800 shadow-sm space-y-3">
+                        <p>¡Buenas noticias! Tu pedido ya se está enviando a tu casa. 🚚💨</p>
+                        
+                        <div class="space-y-1.5 pt-1 border-t border-stone-100">
+                            <button onclick="openWhatsAppDirect()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Atención personalizada</span>
+                            </button>
+
+                            <button onclick="openOrderTrackingModal()" class="w-full bg-stone-900 hover:bg-black text-white text-[11px] font-semibold py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-truck"></i>
+                                <span>Ver estado de mi pedido</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                box.scrollTop = box.scrollHeight;
+            }, 2000);
+        }
+
+        // 5. Chatbot Interactivo
+        function toggleChatbotWindow() {
+            document.getElementById('chatbot-window').classList.toggle('hidden');
+        }
+
+        function sendUserChatMessage() {
+            const input = document.getElementById('chat-user-input');
+            const txt = input.value.trim();
+            if(!txt) return;
+
+            const box = document.getElementById('chat-msgs-box');
+            box.innerHTML += `<div class="bg-stone-900 text-white p-2.5 rounded text-right ml-auto max-w-[80%]">${txt}</div>`;
+            input.value = '';
+
+            setTimeout(() => {
+                box.innerHTML += `
+                    <div class="bg-white p-2.5 rounded border border-stone-200 text-stone-800 max-w-[80%] shadow-sm">
+                        Con gusto. Te redirijo a nuestro canal oficial para darte seguimiento continuo.
+                    </div>
+                `;
+                box.scrollTop = box.scrollHeight;
+            }, 500);
+        }
+
+        // 6. Modal de Rastreo Mercado Libre
+        function openOrderTrackingModal() {
+            const saved = localStorage.getItem('jove_last_order');
+            if(saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('track-address-text').innerHTML = `
+                    <strong>${data.name}</strong><br>
+                    ${data.address}, ${data.city}, C.P. ${data.zip}<br>
+                    Tel: ${data.phone}
+                `;
+            } else {
+                document.getElementById('track-address-text').innerText = "Av. Insurgentes Sur 1230, Col. Del Valle, CDMX";
+            }
+
+            document.getElementById('modal-order-tracking').classList.remove('hidden');
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('modal-order-tracking').classList.add('hidden');
+        }
+
+        // 7. Modal Factura CFDI
+        function openInvoiceModalFromTracking() {
+            closeTrackingModal();
+
+            const saved = localStorage.getItem('jove_last_order');
+            let data = currentOrderData;
+            if(saved) data = JSON.parse(saved);
+
+            document.getElementById('cfdi-client-name').innerText = data.name || 'Cliente Registrado';
+            document.getElementById('cfdi-client-email').innerText = data.email || 'correo@ejemplo.com';
+            document.getElementById('cfdi-full-address').innerText = `${data.address || 'Calle Principal 123'}, ${data.city || 'CDMX'}, C.P. ${data.zip || '06700'}. Tel: ${data.phone || 'N/A'}`;
+
+            const subtotal = data.total / 1.16;
+            const tax = data.total - subtotal;
+
+            document.getElementById('cfdi-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cfdi-tax').innerText = `$${tax.toFixed(2)}`;
+            document.getElementById('cfdi-total').innerText = `$${data.total.toFixed(2)} MXN`;
+
+            document.getElementById('modal-invoice-cfdi').classList.remove('hidden');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('modal-invoice-cfdi').classList.add('hidden');
+        }
+
+        // 8. Modal Políticas
+        function openPoliciesModal() {
+            document.getElementById('modal-policies').classList.remove('hidden');
+        }
+
+        function closePoliciesModal() {
+            document.getElementById('modal-policies').classList.add('hidden');
+        }
+
+        // 9. Redirección a WhatsApp
+        function openWhatsAppDirect() {
+            const phone = "525512345678";
+            const name = currentOrderData.name || "Cliente";
+            const id = currentOrderData.id || "JOVE-1001";
+            const msg = encodeURIComponent(`Hola JOVE Skincare, soy ${name}. Requiero atención personalizada para dar seguimiento a mi pedido ${id}.`);
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        }
+
+        // Inicialización
+        window.onload = function() {
+            updateShippingTotals();
+
+            // Sincronizar contador de bolsa desde localStorage si existe
+            const savedCount = localStorage.getItem('jove_cart_count') || '1';
+            const cartBadge = document.getElementById('cart-badge-count');
+            if(cartBadge) cartBadge.innerText = savedCount;
+        };
+    </script>
+</body>
+</html>
